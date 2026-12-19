@@ -1,0 +1,22 @@
+\input{tex/preamble}
+\title{Hessian-Aware Probabilistic Calibration of Gaussian Sampling for Local Loss-Landscape Analysis}
+\author{}
+\date{Research-progress manuscript, December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Gaussian exploration of a loss landscape requires a geometry and a scale at which its local quadratic model remains reliable. We develop a focused account of an established calibration framework in a fixed subspace with positive restricted Hessian. Expected quadratic energy motivates a scalar exploration budget; maximum Gaussian entropy at fixed energy determines inverse-Hessian covariance. Whitening then reduces scale selection to a joint constraint on relative Taylor error and locality. The central probability certificate analytically integrates the Gaussian radius over a sufficient direction-dependent region. Local derivative intervals and an unsigned integral Taylor remainder construct refined valid ray prefixes. Uniform distribution-function confidence and finite-grid empirical-Bernstein calibration account for finite angular samples. Saved experiments on binary Fashion-MNIST show selected quadratic-energy gains of $10$, $5.62$ and $31.62$ under matched statistical calibration, while remaining below direct empirical calibration. These observations support reduced analytical conservativeness in the studied models, with substantial preprocessing cost. They do not establish variance reduction for the original loss-landscape convergence estimator.
+\end{abstract}
+\input{tex/sections/introduction}
+\input{tex/sections/problem_formulation}
+\input{tex/sections/hessian_geometry}
+\input{tex/sections/probabilistic_calibration}
+\input{tex/sections/radial_angular}
+\input{tex/sections/integral_certificates}
+\input{tex/sections/statistical_calibration}
+\input{tex/sections/experiments}
+\input{tex/sections/discussion}
+\input{tex/sections/conclusion}
+\bibliographystyle{plain}
+\bibliography{references}
+\end{document}

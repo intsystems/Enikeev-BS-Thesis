@@ -1,0 +1,98 @@
+\section{Local derivative envelopes and integral certificates}\label{sec:integral}
+\subsection{Radius-dependent derivative information}
+A fourth-derivative bound over the entire trusted ray can be unnecessarily large for the much shorter prefix eventually accepted. Suppose instead that $K_4(\theta,t)$ is a measurable, nonnegative, nondecreasing bound satisfying
+\begin{equation}\label{eq:Kprefix}
+ K_4(\theta,t)\ge\sup_{0\le s\le t}|D^4F(s\theta)[\theta^4]|.
+\end{equation}
+The same Taylor argument yields
+\begin{equation}\label{eq:local}
+ e(t\theta)\le A_\theta(t):=a(\theta)t+K_4(\theta,t)t^2/12.
+\end{equation}
+Both summands are nondecreasing; any accepted endpoint $A_\theta(L)\le\psi$ certifies its entire prefix. If the bound is continuous and locally bounded at zero, its sublevel set is a closed interval with a positive initial segment. For discontinuous bounds, a conservative search must retain an actually accepted lower endpoint rather than assume that an equality root exists. Arbitrary pointwise derivative estimates do not supply~\eqref{eq:Kprefix}.
+
+\subsection{Local intervals for smooth classifiers}
+Consider the finite analysis objective
+\begin{equation}\label{eq:model}
+ L(w)=\frac1m\sum_{i=1}^m\ell_{\tau_i}(s_i(w))+\frac\lambda2\norm w^2,
+ \quad \ell_\tau(s)=\log(1+e^s)-\tau s,\quad \tau\in\{0,1\}.
+\end{equation}
+For logistic regression or a frozen-feature output head the ray logits are affine:
+$s_i(w_0+tA_w\theta)=s_{i,0}+t v_i$. Set $p=(1+e^{-s})^{-1}$ and $\omega=p(1-p)$. Differentiation gives
+$\ell'''=\omega(1-2p)$ and $\ell''''=\omega(1-6\omega)$, with the global bound $|\ell''''|\le1/8$. On a cell $[a,b]$, however, the logit belongs to the exact interval with endpoints $s_{i,0}+av_i$ and $s_{i,0}+bv_i$. Its sigmoid image is an interval $I_i\subset[0,1]$. Therefore
+\begin{equation}\label{eq:logitinterval}
+ k_{\theta,[a,b]}=\frac1m\sum_i |v_i|^4
+ \max_{p\in I_i}\left|p(1-p)\{1-6p(1-p)\}\right|
+\end{equation}
+is a valid cell bound, no larger than the corresponding global-constant sum. The scalar extrema are found at interval endpoints and polynomial critical points. Local logits far from the maximal-derivative region can thus give smaller bounds. The quadratic regularizer has zero third and fourth derivative, but remains part of the whitening Hessian.
+
+For the full tanh network, the output weights and hidden parameters both vary. Along one parameter ray a hidden unit is
+$h_j(t)=\tanh(u_{j,0}+t\beta_j)$, while its output weight is $v_{j,0}+t\gamma_j$. For $k\ge1$,
+\begin{equation}
+ \frac{d^k}{dt^k}[(v_{j,0}+t\gamma_j)h_j(t)]
+ =(v_{j,0}+t\gamma_j)h_j^{(k)}(t)
+       +k\gamma_j h_j^{(k-1)}(t).
+\end{equation}
+These mixed terms cannot be discarded. The fourth derivative of a loss composed with its logit $s(t)$ is
+\begin{align}\label{eq:chain}
+ (\ell\circ s)^{(4)}={}&\ell^{(4)}(s)(s')^4
+ +6\ell'''(s)(s')^2s''+3\ell''(s)(s'')^2\notag\\
+ &+4\ell''(s)s's'''+\ell'(s)s^{(4)}.
+\end{align}
+On a fixed cell, preactivation intervals give signed ranges of tanh derivatives via their scalar derivative polynomials. Product, sum and composition interval inclusions propagate these ranges through the logit and~\eqref{eq:chain}; taking the maximum absolute endpoint and averaging yields a nonnegative derivative enclosure. These operations are inclusion-preserving in real arithmetic, though interval dependency can make the result loose. Long derivative expansions and their proofs remain in the supporting local-derivative document. Ordinary float64 evaluation is not outward-rounded interval arithmetic or machine-verified certification.
+
+\subsection{Exact integral remainder and its sufficient envelope}
+\begin{theorem}[Unsigned integral certificate]\label{thm:integral}
+Fix a direction $\theta$ and suppose $h_\theta(t)=F(t\theta)$ is $C^4$ near $[0,R_0]$. Let one fixed measurable integrable function $k_\theta:[0,R_0]\to[0,\infty)$ majorize $|h_\theta^{(4)}(s)|$ almost everywhere. Then
+\begin{equation}\label{eq:exactintegral}
+ r(t\theta)=\frac{h_\theta'''(0)t^3}{6}
+ +\frac16\int_0^t(t-s)^3h_\theta^{(4)}(s)\,ds,
+\end{equation}
+and, for $0<t\le R_0$,
+\begin{equation}\label{eq:integral}
+ e(t\theta)\le E_\theta(t):=a(\theta)t+
+ \frac1{3t^2}\int_0^t(t-s)^3k_\theta(s)\,ds.
+\end{equation}
+With $E_\theta(0)=0$, this envelope is continuous and nondecreasing on $[0,R_0]$. Every accepted endpoint certifies its entire prefix.
+\end{theorem}
+\begin{proof}
+The fundamental theorem of calculus gives
+$h_\theta'''(u)=h_\theta'''(0)+\int_0^u h_\theta^{(4)}(s)ds$.
+Integrating three more times and subtracting the degree-two Taylor polynomial produces a cubic term $h_\theta'''(0)t^3/6$. Changing integration order in the bounded simplex gives the remaining kernel $(t-s)^3/6$. Continuity on the compact segment ensures absolute integrability, so Fubini applies. Since $h_\theta''(0)=1$ and the linear term is retained, the subtracted polynomial is exactly that in~\eqref{eq:error}. This proves~\eqref{eq:exactintegral}. Triangle inequality, the derivative majorant and division by $t^2/2$ prove~\eqref{eq:integral}, including its factor $1/(3t^2)$.
+
+For monotonicity define $H(t,s)=(t-s)^3/t^2$ for $t>s$ and zero otherwise. For $t>s\ge0$,
+\begin{equation}\label{eq:kernel}
+ \frac{\partial H}{\partial t}
+ =\frac{3(t-s)^2}{t^2}-\frac{2(t-s)^3}{t^3}
+ =\frac{(t-s)^2(t+2s)}{t^3}\ge0.
+\end{equation}
+The extension by zero is continuous and nondecreasing in $t$. Integrating against the \emph{fixed nonnegative} $k_\theta$ preserves this ordering; the cubic contribution is also nondecreasing. As $H(t,s)\le R_0$ on the domain, $R_0k_\theta(s)$ dominates and is integrable. Dominated convergence gives continuity for positive $t$. At zero,
+\[
+ 0\le E_\theta(t)\le a(\theta)t+
+ \frac t3\int_0^t k_\theta(s)ds\longrightarrow0.
+\]
+Thus continuity extends to zero. Monotonicity gives $e(t\theta)\le E_\theta(t)\le E_\theta(L)\le\psi$ for all $t\le L$.
+\end{proof}
+The envelope itself need not have nondecreasing derivative bounds: monotonicity follows from the kernel. If its positive level $\psi$ is crossed, the crossing is unique. Indeed either the linear coefficient is positive, or positivity of the integral at a crossing gives positive mass where the kernel increases strictly at every later radius. Bisection can retain an accepted lower endpoint and approach this boundary. A cap accepted without crossing is only an accepted cap. Trial-dependent envelopes require a separate argument showing that they represent one fixed valid majorant; endpoint cancellation cannot replace that argument.
+
+\subsection{Piecewise analytical integration and comparison}
+Take a fixed partition into cells $[a_j,b_j]$ and valid constants $k_{\theta,j}$ on those complete cells. When $a_j<t$, put $\bar b_j=\min(b_j,t)$. Elementary integration gives
+\begin{equation}
+ \int_{a_j}^{\bar b_j}(t-s)^3ds
+ =\frac{(t-a_j)^4-(t-\bar b_j)^4}{4}.
+\end{equation}
+Thus the integral envelope is evaluated analytically as
+\begin{equation}\label{eq:piecewise}
+ E_\theta(t)=a(\theta)t+\frac1{12t^2}
+ \sum_{a_j<t}k_{\theta,j}
+ [(t-a_j)^4-(t-\bar b_j)^4].
+\end{equation}
+No numerical quadrature is needed. If $k_\theta(s)\le K_4(\theta,t)$ almost everywhere on $[0,t]$, positivity of the kernel gives
+\[
+ \frac1{3t^2}\int_0^t(t-s)^3k_\theta(s)ds
+ \le K_4(\theta,t)t^2/12.
+\]
+This conditional comparison explains potential improvement over one supremum; equality holds for a constant envelope. It is not unconditional dominance between independently built local and integral methods. Local intervals improve derivative inputs, while integration changes their aggregation through the remainder kernel. Each resulting valid measurable $L$ enters exactly the same probability theorem~\ref{thm:radial}.
+\begin{figure}[tb]\centering
+\includegraphics[width=.93\linewidth]{figures/03_integral.pdf}
+\caption{Schematic using the fixed piecewise envelope $k(s)=1$ on $[0,1/2]$ and zero afterwards. Integrating its local values can improve a constant-supremum bound; this illustration is not a neural experiment or a universal ordering.}\label{fig:integral}
+\end{figure}

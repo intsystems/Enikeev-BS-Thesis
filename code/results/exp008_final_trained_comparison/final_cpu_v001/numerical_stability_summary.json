@@ -1,0 +1,7 @@
+{
+  "precision": "float64 primary;70 decimal digit diagnostics",
+  "probes_per_mode": 8,
+  "max_stable_mp_absolute_difference": 1.1027637136784563e-14,
+  "all_sampled_classifications_agree": true,
+  "scope": "limited actual trained-model probes; not interval certification; high precision uses fixed computed restricted designs"
+}

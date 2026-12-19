@@ -1,0 +1,36 @@
+\section{Quadratic energy as the perturbation budget}\label{sec:problem}
+Fix an analysis objective $L_{\rm analysis}:\R^n\to\R$, a reference $w_0$, and a full-column-rank basis $U\in\R^{n\times d}$, $1\le d\le n$. They are chosen before calibration randomness. Define
+\begin{equation}
+ f(z)=L_{\rm analysis}(w_0+Uz),\qquad
+ g=\nabla f(0),\qquad H_d=\nabla^2f(0)\succ0.
+\end{equation}
+Assume $f$ is measurable and finite on the restricted plane and $C^2$ near zero. Subsequent derivative assumptions will be local and explicit. The ambient Hessian may be indefinite. Neither stationarity of $w_0$ nor orthonormality of $U$ is required. Write the exact decomposition
+\begin{equation}\label{eq:taylor}
+ f(z)-f(0)=g^\T z+q_H(z)+r_H(z),\qquad
+ q_H(z)=\tfrac12 z^\T H_dz.
+\end{equation}
+For a centered Gaussian $Z\sim\N(0,\Sigma)$, $\Sigma\succ0$, the linear term has zero expectation. If $\E|f(Z)|<\infty$, the polynomial terms are integrable, so $r_H(Z)$ is integrable and
+\begin{equation}\label{eq:expected-loss}
+ \E[f(Z)-f(0)]=\E q_H(Z)+\E r_H(Z).
+\end{equation}
+This motivates studying the \emph{mean quadratic energy}
+$J(\Sigma):=\E q_H(Z)$ as a scalar measure of perturbation extent in the local geometry.
+
+\begin{proposition}[Trace identity]\label{prop:trace}
+For every centered Gaussian with covariance $\Sigma$,
+\begin{equation}\label{eq:Jtrace}
+ J(\Sigma)=\tfrac12\tr(H_d\Sigma).
+\end{equation}
+\end{proposition}
+\begin{proof}
+All second moments are finite, and $\E Z_iZ_j=\Sigma_{ij}$ by centering. Expanding the finite sum gives
+\[
+ 2J=\E\sum_{i,j=1}^d(H_d)_{ij}Z_iZ_j
+ =\sum_{i,j=1}^d(H_d)_{ij}\Sigma_{ij}
+ =\sum_{i=1}^d(H_d\Sigma)_{ii}=\tr(H_d\Sigma),
+\]
+where the penultimate equality uses covariance symmetry. Likewise $\E g^\T Z=g^\T\E Z=0$.
+\end{proof}
+The identity is exact and needs no approximation to the full loss. Its motivation from~\eqref{eq:expected-loss} does not identify $J$ with the actual expected loss increment unless the expected remainder is controlled separately. In particular, a high-probability relative-error statement alone need not control a tail expectation.
+
+By contrast, $\E\norm Z^2=\tr\Sigma$ measures Euclidean extent without accounting for curvature. For $H_d=\operatorname{diag}(1,100)$, vectors $(a,0)$ and $(0,a)$ have the same Euclidean norm but quadratic increments $a^2/2$ and $50a^2$. Curvature-aware exploration therefore benefits from distinguishing these directions. Using $J$ as a scalar proxy for informative exploration is a modeling decision, not a uniqueness theorem, Shannon or Fisher information, or a measure of Monte Carlo efficiency. Entropy enters only after this budget has been defined.

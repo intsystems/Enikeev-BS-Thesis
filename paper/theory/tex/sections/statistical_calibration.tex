@@ -1,0 +1,55 @@
+\section{Finite-sample calibration and unified procedure}\label{sec:statistics}
+Fix the radius map independently of fresh iid uniform sphere directions $\Theta_1,\ldots,\Theta_N$. Independent random preprocessing is allowed by conditioning on it. Put $L_i=L(\Theta_i)$ and
+\begin{equation}
+ \widehat B_N(\sigma)=N^{-1}\sum_i h_\sigma(L_i),\qquad
+ h_\sigma(l)=S_d(l^2/\sigma^2).
+\end{equation}
+The perturbation budget $\varepsilon$ differs from the confidence failure probability $\alpha$: the former concerns a new Gaussian perturbation, the latter the random calibration sample.
+
+\begin{theorem}[Uniform DKW calibration]\label{thm:dkw}
+For $0<\alpha<1$, with probability at least $1-\alpha$, simultaneously for every $\sigma>0$,
+\begin{equation}\label{eq:dkw}
+ B_{\rm dir}(\sigma)\le\min\{1,\widehat B_N(\sigma)+\delta_N\},
+ \qquad \delta_N=\sqrt{\log(2/\alpha)/(2N)}.
+\end{equation}
+\end{theorem}
+\begin{proof}
+The radii are iid with CDF $G$ on $[0,R_0]$; let $G_N$ be their empirical CDF. The standard DKW--Massart inequality~\cite{massart} gives $\sup_x|G_N(x)-G(x)|\le\delta_N$ with probability at least $1-\alpha$. On this event $G(x)\le G_N(x)+\delta_N$ for all $x$. The same inequality holds for left limits by approaching $x$ from below, including atoms at zero and repeated radii.
+
+For fixed $\sigma$, $h_\sigma$ is decreasing in $l$. Thus $\{l:h_\sigma(l)>u\}$ is a lower interval, and its probability is a CDF value or left limit. For $0<u<1$ it is consequently bounded by its empirical probability plus $\delta_N$. The layer-cake identity and Tonelli's theorem give
+\[
+ \E h_\sigma(L)=\int_0^1\Prob\{h_\sigma(L)>u\}\,du
+ \le\int_0^1\left[N^{-1}\sum_i\ind_{\{h_\sigma(L_i)>u\}}+\delta_N\right]du
+ =\widehat B_N(\sigma)+\delta_N.
+\]
+All integrands are bounded and nonnegative. Clipping at one is valid for a probability. The argument is deterministic on the same CDF event for every positive scale; no union over scales is required.
+\end{proof}
+Continuous data-dependent scale selection is therefore permitted for this fixed map. Redesigning the map using these same observations is not covered. The additive curve is monotone, but can have a large confidence floor; DKW is not universally tighter than finite-grid alternatives.
+
+\subsection{Finite-grid empirical Bernstein and validation}
+For a prespecified grid with $M$ entries, write $\bar W_j=\widehat B_N(\sigma_j)$ and let $s_j^2$ be the unbiased sample variance of $h_{\sigma_j}(L_i)$. The bounded empirical-Bernstein inequality~\cite{maurerpontil} and a union bound give simultaneous upper bounds
+\begin{equation}\label{eq:eb}
+ U_j=\min\left(1,\bar W_j+\sqrt{\frac{2s_j^2\log(2M/\alpha)}N}
+                  +\frac{7\log(2M/\alpha)}{3(N-1)}\right),\quad N\ge2.
+\end{equation}
+Shared directions across grid entries do not invalidate this union bound. Multiple radius maps require their own simultaneous allocation. This procedure covers the specified grid, not interpolation between entries. Its largest accepted grid point is not a continuous optimum.
+
+For a selected scale, independent-from-calibration validation uses $n_v$ fresh Gaussian observations and the actual joint event. If $K$ failures are observed, the one-sided Clopper--Pearson upper endpoint~\cite{clopperpearson} at scalar budget $\eta$ is
+\begin{equation}\label{eq:cp}
+ u(K,n_v,\eta)=\operatorname{Beta}^{-1}(1-\eta;K+1,n_v-K)
+\end{equation}
+for $K<n_v$, and one for $K=n_v$. Conditional on calibration, the candidate is fixed and $K$ is binomial, so this endpoint covers its true failure probability with probability at least $1-\eta$. Sharing validation normals across candidates requires multiplicity accounting, not mutual independence of candidate results. Validation must not be reused for unbudgeted reselection.
+
+\subsection{Unified P1 algorithm}
+\begin{enumerate}
+\item Fix the objective, reference, positive restricted Hessian subspace, $\psi,R_0,\varepsilon$, confidence allocation and eligible procedures.
+\item Compute the restricted Hessian and whitening map; prepare the directional derivative oracle.
+\item Draw independent uniform sphere directions, independently of map design.
+\item Evaluate cubic derivatives and construct valid fourth-derivative envelopes on complete prefixes or fixed cells.
+\item Form sufficient radii using the fixed polynomial, local-prefix, or unsigned integral bound. These are alternatives; all are not required. Retain accepted lower endpoints during root searches.
+\item Evaluate the analytically integrated radial contributions $S_d(L_i^2/\sigma^2)$.
+\item Apply either a uniform CDF confidence correction or a simultaneous prespecified-grid correction, accounting for all reported maps.
+\item Select an accepted scale and report $J=d\sigma^2/2$. For a monotone theoretical upper curve, inversion identifies its certified boundary; a finite-grid procedure reports its largest accepted point.
+\item Validate the chosen scale on a separate sample with allocated binomial confidence and report observed counts and upper bounds separately.
+\end{enumerate}
+The algorithm certifies sufficient scales conditional on exact-real derivative and geometry inputs. It does not find the global optimum of actual failure probability. Whitening, derivative preprocessing, radius construction and sampling costs all contribute to practical cost.

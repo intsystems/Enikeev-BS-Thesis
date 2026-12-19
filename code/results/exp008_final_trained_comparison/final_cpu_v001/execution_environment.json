@@ -1,0 +1,17 @@
+{
+  "libraries": {
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "torch": "2.15.0+cpu",
+    "torchvision": "0.29.2+cpu",
+    "mpmath": "1.3.0"
+  },
+  "torch_cuda": null,
+  "device": "CPU",
+  "blas_threads": 1,
+  "torch_threads": 1,
+  "cpu_model": "AMD Ryzen 5 PRO 6650U with Radeon Graphics",
+  "platform": "Linux-6.8.0-155-generic-x86_64-with-glibc2.39",
+  "available_cpu_affinity_count": 12,
+  "main_cpu_stage_wall_seconds": 848.4744964599995
+}

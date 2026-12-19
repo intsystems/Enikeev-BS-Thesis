@@ -1,0 +1,89 @@
+{
+  "config": {
+    "profile": "final_cpu",
+    "seed": 620261218,
+    "calibration_probes": 2048,
+    "validation_probes": 8192,
+    "practical_directions": 100,
+    "practical_steps": [
+      0.0001,
+      0.0005
+    ],
+    "batch": 128
+  },
+  "ledger": {
+    "alpha_total": 0.05,
+    "angular_alpha_scalar": 2.7548209366391185e-05,
+    "h_calibration_alpha_scalar": 1.3774104683195593e-05,
+    "iso_calibration_alpha_scalar": 1.3774104683195593e-05,
+    "validation_alpha_scalar": 3.9215686274509805e-05,
+    "validation_slots": 765,
+    "epsilons": [
+      0.01,
+      0.025,
+      0.05,
+      0.075,
+      0.1,
+      0.15,
+      0.2
+    ],
+    "psi": 0.1,
+    "R0": 1.0,
+    "seed_fresh": 620261218,
+    "validation_probes": 8192,
+    "geometry_grid_indices": [
+      0,
+      5,
+      10,
+      15,
+      20,
+      25,
+      30,
+      35,
+      40,
+      45,
+      50,
+      55,
+      60,
+      65,
+      70,
+      75,
+      80,
+      85,
+      90,
+      95,
+      100,
+      105,
+      110,
+      115,
+      120
+    ],
+    "scope": "all modes, methods, epsilon values and three validation events; CRN dependence allowed",
+    "historical_validation": "not used in this completed run",
+    "practical_directions": 100,
+    "practical_steps": [
+      0.0001,
+      0.0005
+    ]
+  },
+  "reference_hashes": {
+    "config.json": "e65867789936f27b435e6f06f35df8049e06aa92baa87c9e11fc078e3372c2e3",
+    "source_hashes.json": "7fa1697ef5027d1e079803b8beb9b1a80b2e20fca3ef4eaf4a558b22eeab9e10",
+    "dataset.json": "c40e90f20b03f44fc8ff06fe73217825bae46628e1116bdf5e87e75b68600255",
+    "subset_42.json": "fcb369a72e7dd32bbeb5da5c3372367aeb8c01f543e1d2e6cc1bed7165e8e2cd",
+    "training/logistic_42/checkpoint.pt": "4ec5e3c29bc8705cfe94eaabac4cde68aa94b6ce4f8f634643309852a4b0e532",
+    "training/logistic_42/metadata.json": "3e3f0d5d8e13e1c0df922e5d176dc9bc60032bf87c1f88423aff7c81350b8623",
+    "training/mlp_42/checkpoint.pt": "a331acf218d792ccdde7fed820a33956a84b33755592ab894452dc642fca2c7b",
+    "training/mlp_42/metadata.json": "4ac84df0370b29603c60dcc7e4597a84e4032f52999ad2b99d86cb55570ff335",
+    "cache/geometry_04e4f929ff8a7ac6185ef241.pt": "6d6ec60393cefa82de9181f556a4abaa7aff0cd7de6b6639a1148fe631b676bf",
+    "cache/geometry_1d588a4cc18544c2d3b50c24.pt": "7286fd4a1526dd30e52f00ad479b93a10a476b65998dd24ae841b2ac8fe6932e",
+    "cache/geometry_647adff288214b1748a76944.pt": "13b484c3250131ebeeebcff2b999ee280abb879d03e269cabea7782d68b706e7"
+  },
+  "sources": {
+    "experiments/exp008_final_trained_comparison/complete.py": "7b970376f0be1ebec8d30c414a207750b88527438312f16eec153900bdd6501a",
+    "experiments/exp008_final_trained_comparison/baselines.py": "2864d6cf2c026ec3d2325e1ba48565a34107693462e542fbddcda32616cd8a0e",
+    "experiments/exp008_final_trained_comparison/protocol.py": "66957080934ca036bf1a917fbf15c03b46285348e8e10855c8d7e9c32be2661a",
+    "experiments/exp008_final_trained_comparison/run.py": "a7ac2625d21049bccfbeb705921b7ebabb10adee007d4e97cec7e26517bf3c01",
+    "src/landscape_mc/objectives/trained_comparison.py": "a199965476f84117f3b261d8f438eab528835989e0efc1756b55815684f0708c"
+  }
+}

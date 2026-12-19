@@ -1,0 +1,62 @@
+\section{Radial-angular probability certificates}\label{sec:radial}
+\subsection{Gaussian radius and direction}
+\begin{lemma}[Gaussian polar decomposition]\label{lem:polar}
+For $X\sim\N(0,I_d)$, write $X=\rho\Theta$ outside its probability-zero origin. Then $\Theta$ is uniform on $\mathbb S^{d-1}$, $\rho^2\sim\chi_d^2$, and the two variables are independent.
+\end{lemma}
+\begin{proof}
+For $d\ge2$, polar integration factors the Gaussian density and volume element into a constant times
+$r^{d-1}e^{-r^2/2}dr$ and sphere surface measure. Normalizing the two factors gives independence and uniform direction. Substitution $v=r^2$ gives the chi-square density
+$v^{d/2-1}e^{-v/2}/(2^{d/2}\Gamma(d/2))$. For $d=1$, the even normal density gives an independent uniform sign and the same squared-radius law.
+\end{proof}
+
+\begin{definition}[Sufficient directional radius]\label{def:radius}
+A measurable map $L:\mathbb S^{d-1}\to[0,R_0]$ is sufficient if
+$e(t\theta)\le\psi$ for every $0\le t\le L(\theta)$, for sphere-almost every $\theta$. The associated region consists of these entire ray prefixes.
+\end{definition}
+Checking an accurate endpoint alone is insufficient: cancellation can make the error small at that endpoint and large at an intermediate point. Every radius construction used here therefore certifies its whole prefix.
+
+\subsection{Directional Taylor radii}
+Suppose $F\in C^4$ near the trusted ball and a measurable nonnegative $K_4(\theta)$ bounds $|D^4F(s\theta)[\theta^4]|$ for $0\le s\le R_0$. Here $[\theta^k]$ means that the direction appears in all $k$ slots. Define
+\begin{equation}\label{eq:ab}
+ a(\theta)=|D^3F(0)[\theta^3]|/3,\qquad b(\theta)=K_4(\theta)/12.
+\end{equation}
+The cubic Taylor term and the fourth-order remainder give
+\begin{equation}\label{eq:polybound}
+ e(t\theta)\le a(\theta)t+b(\theta)t^2,\qquad 0\le t\le R_0.
+\end{equation}
+Indeed the unnormalized terms have magnitudes at most
+$|D^3F(0)[\theta^3]|t^3/6$ and $K_4(\theta)t^4/24$; division by $t^2/2$ gives~\eqref{eq:polybound}. The exact integral identity is proved in Section~\ref{sec:integral}. Since both coefficients are nonnegative, a sufficient radius is $L(\theta)=\min(R_0,t_*(\theta))$, where
+\begin{equation}\label{eq:root}
+ t_*=
+ \begin{cases}
+ 2\psi/(a+\sqrt{a^2+4b\psi}),& b>0,\\
+ \psi/a,&b=0<a,\\
+ \infty,&a=b=0.
+ \end{cases}
+\end{equation}
+The first expression is the positive quadratic root after rationalization; it reduces to $\sqrt{\psi/b}$ if $a=0$. Monotonicity of $at+bt^2$ proves the full-prefix implication, including all degenerate cases.
+
+\subsection{The central probability theorem}
+Let $S_d(v)=\Prob\{\chi_d^2>v\}$, so $S_d(0)=1$.
+\begin{theorem}[Directional joint-event certificate]\label{thm:radial}
+For a sufficient radius map and every $\sigma>0$,
+\begin{equation}\label{eq:Bdir}
+ p_{\rm joint}(\sigma)\le B_{\rm dir}(\sigma)
+ :=\E_\Theta\left[S_d\!\left(\frac{L(\Theta)^2}{\sigma^2}\right)\right].
+\end{equation}
+This bound is continuous and nondecreasing in positive scale. Increasing valid radii pointwise almost everywhere cannot increase the bound.
+\end{theorem}
+\begin{proof}
+Write $Y=\sigma\rho\Theta$ using Lemma~\ref{lem:polar}. If $\sigma\rho\le L(\Theta)$, then the whole-prefix property gives $e(Y)\le\psi$ and $\norm Y\le R_0$. Thus failure implies $\sigma\rho>L(\Theta)$ outside a null angular set. Conditioning on $\Theta$ and using independence gives
+\[
+ p_{\rm joint}(\sigma)\le
+ \E_\Theta\Prob\{\rho^2>L(\Theta)^2/\sigma^2\mid\Theta\}
+ =B_{\rm dir}(\sigma).
+\]
+Measurability and boundedness justify conditional expectation and integration. For every fixed $L>0$, the integrand is continuous and nondecreasing in $\sigma$; for $L=0$ it is identically one. Bounded convergence proves continuity after averaging, and integration preserves monotonicity. Since $S_d$ is decreasing in its argument, larger valid $L$ yields a no-larger bound.
+\end{proof}
+The radial integral is evaluated analytically; only an angular expectation remains. The bound is the exit probability from a sufficient star-shaped region, not generally the actual failure probability. It preserves the joint accuracy-and-locality guarantee because the region lies inside both constraints. No universal improvement over every independently derived worst-case or moment certificate follows: comparison requires comparable inputs and valid radius ordering.
+\begin{figure}[tb]\centering
+\includegraphics[width=.83\linewidth]{figures/02_regions.pdf}
+\caption{Schematic comparison of a sufficient uniform ball and a direction-dependent sufficient region within the trusted domain. Both certify whole segments from the origin. Neither boundary is asserted to be the exact Taylor-error boundary.}\label{fig:regions}
+\end{figure}

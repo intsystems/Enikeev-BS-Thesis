@@ -1,0 +1,42 @@
+\section{Probabilistic scale calibration}\label{sec:calibration}
+In whitened coordinates define the full remainder and relative error by
+\begin{equation}\label{eq:error}
+ r(y)=F(y)-F(0)-\nabla F(0)^\T y-\norm y^2/2,
+ \qquad e(y)=\frac{|r(y)|}{\norm y^2/2}\quad(y\ne0),\quad e(0)=0.
+\end{equation}
+Fix a tolerance $\psi>0$, finite trusted radius $R_0>0$, and allowed perturbation failure $\varepsilon\in(0,1)$. Assume $F$ is measurable and finite everywhere; its derivative bounds are needed only on a neighborhood of the closed trusted ball. For $Y\sim\N(0,\sigma^2I_d)$, the target is
+\begin{equation}\label{eq:target}
+ p_{\rm joint}(\sigma)=\Prob\{e(Y)>\psi\ \text{or}\ \norm Y>R_0\},
+ \qquad \max_{\sigma>0}\ J(\sigma)=d\sigma^2/2
+ \quad\text{subject to }p_{\rm joint}(\sigma)\le\varepsilon.
+\end{equation}
+Exterior points are failures because local derivative information gives no approximation guarantee there. The distribution is not truncated. The construction below replaces $p_{\rm joint}$ by a sufficient upper bound; it does not solve the actual optimization problem globally. Actual approximation error, and hence actual failure without further assumptions, need not be monotone in scale.
+
+\begin{theorem}[Uniform-derivative baseline]\label{thm:baseline}
+Suppose $F\in C^3$ near the closed ball of radius $R_0$, $\nabla^2F(0)=I_d$, and a finite $M\ge0$ satisfies
+\[
+ |D^3F(x)[u,u,u]|\le M\norm u^3
+ \quad\text{for all }\norm x\le R_0,\ u\in\R^d.
+\]
+Then $e(y)\le M\norm y/3$ for $\norm y\le R_0$. With $3\psi/M=\infty$ when $M=0$, let $R_* =\min(R_0,3\psi/M)$. Every positive scale
+\begin{equation}\label{eq:baseline}
+ \sigma\le\sigma_{\rm cert}:=
+ \frac{R_*}{\sqrt{\chi^2_{d,1-\varepsilon}}}
+\end{equation}
+is sufficient for~\eqref{eq:target}.
+\end{theorem}
+\begin{proof}
+Apply one-dimensional Taylor's theorem to $h(t)=F(ty)$ on $[0,1]$. After subtracting the constant, linear and quadratic terms,
+\[
+ r(y)=\tfrac12\int_0^1(1-t)^2D^3F(ty)[y,y,y]\,dt.
+\]
+The segment is inside the trusted ball. Its remainder magnitude is at most
+$M\norm y^3\int_0^1(1-t)^2dt/2=M\norm y^3/6$.
+Division by $\norm y^2/2$ proves the error bound away from zero, and the zero convention completes it. Hence $\norm Y\le R_*$ implies accuracy and locality simultaneously. Since $\norm Y^2/\sigma^2\sim\chi_d^2$,
+\[
+ p_{\rm joint}(\sigma)\le\Prob\{\norm Y>R_*\}
+ =\Prob\{\chi_d^2>R_*^2/\sigma^2\}\le\varepsilon
+\]
+under~\eqref{eq:baseline}. If $M=0$, the same argument gives zero remainder within the ball; the locality cap remains.
+\end{proof}
+The scale is maximal for occupancy of this particular sufficient ball, not necessarily for actual accuracy. A uniform bound may be dominated by a small number of unfavorable directions. This motivates retaining directional variation before integrating probability. Gaussian-moment certificates form an established alternative branch, documented in the supporting collection; the present exposition concentrates on directional prefixes because local derivative information can enter them directly.

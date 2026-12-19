@@ -1,0 +1,76 @@
+\section{Hessian-aware Gaussian geometry}\label{sec:geometry}
+\subsection{Maximum entropy at fixed quadratic energy}
+\begin{theorem}[Gaussian covariance characterization]\label{thm:entropy}
+Fix $H_d\succ0$ and $J_0>0$. Among $\Sigma\succ0$ with $\tr(H_d\Sigma)/2=J_0$, the unique maximizer of Gaussian differential entropy is
+\begin{equation}\label{eq:entropy}
+ \Sigma_*=(2J_0/d)H_d^{-1}.
+\end{equation}
+\end{theorem}
+\begin{proof}
+The Gaussian entropy formula is
+$h(\N(0,\Sigma))=\tfrac12\log((2\pi e)^d\det\Sigma)$.
+Set $A=H_d^{1/2}\Sigma H_d^{1/2}\succ0$, using symmetric positive square roots. Cyclicity of the finite matrix trace yields
+$\tr A=\tr(H_d\Sigma)=2J_0$. Multiplicativity of the determinant gives
+$\det A=\det H_d\det\Sigma$, hence
+$\det\Sigma=\det A/\det H_d$. The positive eigenvalues $\lambda_i$ of $A$ satisfy $\sum_i\lambda_i=2J_0$. Their arithmetic--geometric mean inequality gives
+\[
+ \det A=\prod_i\lambda_i\le(2J_0/d)^d.
+\]
+Equality holds exactly when every $\lambda_i=2J_0/d$. By symmetry of $A$, this means $A=(2J_0/d)I_d$, which is equivalent to~\eqref{eq:entropy}. The logarithm is strictly increasing, and this covariance is feasible, proving existence and uniqueness.
+\end{proof}
+Thus inverse-Hessian covariance maximizes Gaussian entropy at fixed mean quadratic energy. It is not thereby proved to minimize actual Taylor error, or to maximize $J$ over all covariances under an actual probability constraint. Entropy here is in restricted coordinates; the ambient law is singular if $d<n$.
+
+\subsection{Whitening and the remaining scalar scale}
+Parametrize the covariance by $\Sigma=\sigma^2H_d^{-1}$ and define
+\begin{equation}\label{eq:whitening}
+ Y=H_d^{1/2}Z,\qquad F(y)=f(H_d^{-1/2}y),\qquad A_w=UH_d^{-1/2}.
+\end{equation}
+A linear transformation of a Gaussian is Gaussian, with covariance
+$H_d^{1/2}\Sigma H_d^{1/2}=\sigma^2I_d$, so $Y\sim\N(0,\sigma^2 I_d)$. The affine chain rule gives
+\begin{equation}
+ \nabla^2F(0)=H_d^{-1/2}H_dH_d^{-1/2}=I_d,
+ \qquad \nabla F(0)=H_d^{-1/2}g.
+\end{equation}
+Consequently, in normalized coordinates,
+\begin{equation}\label{eq:Jscale}
+ q(y)=\norm y^2/2,\quad q_H(Z)=q(Y),\quad
+ q(Y)\sim(\sigma^2/2)\chi_d^2,\quad J(\sigma)=d\sigma^2/2.
+\end{equation}
+Indeed $Y=\sigma X$ with independent standard normal coordinates and $\norm X^2\sim\chi_d^2$. This isotropic law is the basis for the radial-angular decomposition below.
+\begin{figure}[tb]\centering
+\includegraphics[width=.78\linewidth]{figures/01_geometry.pdf}
+\caption{Schematic quadratic-energy contour before and after whitening. The ellipse is a level set of $z^\T H_dz$, not a Gaussian support boundary. Gaussian distributions remain unbounded.}\label{fig:geometry}
+\end{figure}
+
+\subsection{Affine equivariance on a fixed transported subspace}
+\begin{theorem}[Transported restricted geometry]\label{thm:affine}
+Let $w=b+C\xi$, $C$ invertible, $\xi_0=C^{-1}(w_0-b)$, and $\widetilde L(\xi)=L_{\rm analysis}(b+C\xi)$. Keep the physical plane $S=\operatorname{im}U$ fixed and choose any full-rank basis $V$ of $C^{-1}S$. Then a unique invertible $B$ satisfies $CV=UB$. In new restricted coordinates $\widetilde z$,
+\begin{equation}
+ z=B\widetilde z,\quad \widetilde f(\widetilde z)=f(B\widetilde z),\quad
+ \widetilde g=B^\T g,\quad \widetilde H_d=B^\T H_dB\succ0.
+\end{equation}
+The restricted covariance transforms as $\widetilde\Sigma=B^{-1}\Sigma B^{-\T}=\sigma^2\widetilde H_d^{-1}$. The inverse-Hessian laws give the same ambient perturbation distribution. Whitened coordinates satisfy $y=O\widetilde y$ for an orthogonal matrix
+\begin{equation}\label{eq:O}
+ O=H_d^{1/2}B\widetilde H_d^{-1/2}.
+\end{equation}
+The linear and quadratic Taylor increments, remainder, relative error (defined below), energy $J$, and whitened-radius locality agree under this transport. Exact directional probability certificates agree when their derivative and radius fields are transported.
+\end{theorem}
+\begin{proof}
+The columns of $CV$ and $U$ are bases of $S$, so there is a unique invertible change-of-basis matrix $B$. Substitution and the affine chain rule give the displayed function, gradient and Hessian. Inversion yields
+$\widetilde H_d^{-1}=B^{-1}H_d^{-1}B^{-\T}$, hence
+\[
+ CV(\sigma^2\widetilde H_d^{-1})V^\T C^\T
+ =U(\sigma^2H_d^{-1})U^\T.
+\]
+Both laws are centered Gaussian, so equality of covariance proves equality of their physical distributions.
+
+For paired points $z=B\widetilde z$, one has
+$g^\T z=\widetilde g^\T\widetilde z$ and
+$z^\T H_dz=\widetilde z^\T\widetilde H_d\widetilde z$. The function increments are equal, so subtracting the equal Taylor polynomials gives equal remainders. The positive quadratic denominators agree away from zero; both relative errors are zero at zero. Taking expectations gives equal $J$.
+
+From~\eqref{eq:O},
+$O^\T O=\widetilde H_d^{-1/2}B^\T H_dB\widetilde H_d^{-1/2}=I_d$ and $y=O\widetilde y$. Thus $\norm y=\norm{\widetilde y}$ and $\widetilde F(\widetilde y)=F(O\widetilde y)$. For every retained derivative order, the affine chain rule gives
+$D^k\widetilde F(\widetilde y)[v^k]=D^kF(O\widetilde y)[(Ov)^k]$.
+Transporting envelopes accordingly gives $\widetilde L_{\rm dir}(\theta)=L_{\rm dir}(O\theta)$. Orthogonal invariance of uniform sphere measure and of the isotropic Gaussian proves equality of the exact probability certificates.
+\end{proof}
+This theorem applies to a fixed transported plane, including $d=n$ as a special case. Independently recomputing top Hessian eigenspaces is an additional coordinate-dependent selection rule. Indefinite restricted Hessians do not define the covariance above. Pseudoinverses or Euclidean damping require separate assumptions; adding a coordinate-dependent multiple of the identity is generally not congruence-equivariant. A separate physical locality metric must also be transported rather than reimposed as a new Euclidean ball.

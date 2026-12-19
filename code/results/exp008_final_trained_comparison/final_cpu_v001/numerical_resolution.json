@@ -1,0 +1,25 @@
+{
+  "naive_classification_mismatches_on24_probes": 2,
+  "mismatching_probes": [
+    {
+      "mode": "logistic",
+      "method": "original",
+      "sigma": 1.029634251898261e-09,
+      "quadratic_energy": 4.6470395751071784e-17,
+      "direct_relative": 1.0055487683637208,
+      "stable_relative": 1.9333724828762635e-09
+    },
+    {
+      "mode": "logistic",
+      "method": "original",
+      "sigma": 1.029634251898261e-09,
+      "quadratic_energy": 1.8064999521897885e-17,
+      "direct_relative": 3.4127073407750483,
+      "stable_relative": 2.9000983933977874e-10
+    }
+  ],
+  "minimum_tested_quadratic_energy": 1.8064999521897885e-17,
+  "minimum_tested_sigma": 1.029634251898261e-09,
+  "stable_classification_mismatches": 0,
+  "interpretation": "Empirical numerical resolution at tested probes, not a global rounding bound. Stable increments resolve decisions that naive logistic loss subtraction cannot."
+}

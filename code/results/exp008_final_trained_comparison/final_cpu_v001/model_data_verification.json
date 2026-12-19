@@ -1,0 +1,24 @@
+{
+  "preprocessing_numpy_torch_bitwise_equal": true,
+  "analysis_indices_match": true,
+  "filtered_training_count": 12000,
+  "geometry_checks": [
+    {
+      "mode": "logistic",
+      "saved_analytic_hessian_max_abs_difference": 3.552713678800501e-14,
+      "whitening_max_abs_residual": 7.710461094654351e-12,
+      "direct_svd_vs_qr_estimator_abs_difference": 6.661338147750939e-16
+    },
+    {
+      "mode": "frozen_head",
+      "saved_analytic_hessian_max_abs_difference": 4.440892098500626e-16,
+      "whitening_max_abs_residual": 1.8126403006104892e-14,
+      "direct_svd_vs_qr_estimator_abs_difference": 6.938893903907228e-17
+    },
+    {
+      "mode": "full_mlp",
+      "saved_analytic_hessian_max_abs_difference": 5.684341886080802e-14,
+      "whitening_max_abs_residual": 3.3306690738754696e-15
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+\section{Experimental evidence from completed pilots}\label{sec:experiments}
+\subsection{Fixed objectives and reused reference artifacts}
+Only saved measurements are used. Binary Fashion-MNIST classes 0 and 6 were analyzed with logistic regression, a frozen output head of a trained tanh network, and the full network restricted to a ten-dimensional positive Hessian subspace. The dimensions are respectively $785$, $33$ and $10$. The network architecture is $784\to32\to1$ (25153 parameters). Reference models used seed 42, Adam, 15 epochs, learning rate $.001$, batch size 128 and quadratic regularization coefficient $10^{-4}$ including biases. Inputs were normalized by $(x/255-.5)/.5$.
+
+The analysis objective is mean binary cross-entropy with logits on a fixed 256-example training subset, plus the same regularizer. Subset selection seed is 242. The reference need not be stationary for this objective. Analysis is float64 after the original float32 preprocessing. All neural comparisons use $\psi=.1$, $\varepsilon=.05$ and $R_0=1$, and count the joint event. Small fixed-feature Hessians are analytical; full-network geometry uses matrix-free Hessian-vector products. Numerical residuals do not certify spectral enclosures.
+
+The refined pilot reuses the original checkpoints, subset, reference vectors, restricted bases and whitening geometry; eleven archived reference hashes match. Fresh seed 620261212 supplies separate calibration and validation streams. Both pilots have 4096 angular probes and 2048 validation draws per scale. The original has a 25-point scale grid and 1024 direct-calibration probes; refinement uses 121 dense scales, an additional 25-point coarse grid, and 2048 direct-calibration probes. The refined prefix construction uses 64 nested endpoints. Continuous statistical calibration does not imply continuous optimization of these underlying radii.
+
+Seven prescribed maps (fixed directional, radius-global, radius-interval, and integral with 1, 4, 8 or 16 cells) use the same 4096 directions. Dense and coarse Bernstein comparisons jointly pay for 146 grid entries. The whole refined pilot allocates $\alpha=.05$ across 204 events, with $\alpha_* =.05/204$. The scalar Bernstein budget is $\alpha_*/146$. Direct empirical calibration observes actual joint failures on 121 prescribed scales and uses simultaneous binomial confidence. It is a stronger observational baseline with a different confidence inequality.
+
+\subsection{Principal controlled comparison}
+Table~\ref{tab:selected} compares mathematical envelopes with reference, geometry, directions, grid and Bernstein procedure fixed. The integral16/fixed-directional energy ratios are $10$, $5.62341325$ and $31.62277660$. These are finite-grid selection ratios. They isolate combined derivative-envelope refinement more closely than a historical comparison; they are not integration-only or estimator-variance gains.
+\begin{table}[tb]\centering\small
+\caption{Saved refined selections. The first three methods use matched dense Bernstein; direct empirical uses binomial calibration. Full-precision values and source identifiers are retained in companion CSV files.}\label{tab:selected}
+\begin{tabular}{llrr}\toprule
+Mode&Method&$\sigma$&$J$\\\midrule
+\csname @@input\endcsname tables/selected.tex 
+\bottomrule\end{tabular}
+\end{table}
+\begin{figure}[tb]\centering
+\includegraphics[width=.94\linewidth]{figures/04_controlled_ablation.pdf}
+\caption{Principal controlled comparison: accepted energy relative to fixed-directional Bernstein calibration on the same directions and grid. The full-MLP local and integral methods select the same scale. The figure is generated from verified saved summaries.}\label{fig:controlled}
+\end{figure}
+Integral16/local-interval $J$ ratios are $2.61015722$, $1.46779927$ and $1$. Thus local intervals already produce the full selected-grid gain for the full MLP. Nor do independently constructed integral radii dominate local radii pointwise: in the saved full-MLP sample, integral16 radii are smaller on 600 of 4096 directions. This descriptive count is not a population confidence bound.
+
+\subsection{Historical evolution and the empirical gap}
+Original directional energies are $.0010758852528$, $.00039849696344$ and $.0000075$. Relative to these, refined integral16 Bernstein energies increase by $16.41832151$, $8.73537693$ and $44.11883033$. These historical ratios combine envelope changes, statistical procedure and confidence scope, denser grids and fresh probes. They cannot be attributed exclusively to one proposition.
+\begin{figure}[tb]\centering
+\includegraphics[width=.96\linewidth]{figures/05_history.pdf}
+\caption{Historical comparison and remaining empirical gap. Original directional and refined integral selections differ in several design factors. Direct empirical remains larger in all three modes; logarithmic axes have separate ranges.}\label{fig:history}
+\end{figure}
+The refined analytical energy is $68.12920691\%$, $82.54041853\%$ and $26.10157216\%$ of direct empirical energy. It does not surpass that baseline. Unsigned derivative envelopes discard cancellation and may remain loose; statistical correction and grid discretization also contribute. Direct empirical selection itself is only a largest accepted finite-grid point, not the global optimum of actual probability.
+
+\subsection{Independent-from-calibration validation}
+The refined inventory contains 150 method--scenario rows: 144 positive selections all pass their saved joint-validation upper bound of $.05$, while six select no positive scale. These are not 144 independent experiments. They share 79 unique-scale records (25 logistic, 25 head, 29 full MLP), common standard normals across scales, and masks at identical scales.
+
+Each selected-method validation event splits $\alpha_*$ across error, exterior and joint counts, giving $\eta=\alpha_*/3=.00008169934640522875$. At 2048 draws, zero failures would give an upper endpoint $.004585384834$, not zero. Table~\ref{tab:validation} shows actual main-method counts and endpoints. Saved masks satisfy joint equals error OR exterior, counts match summaries, and beta endpoints reproduce the stored bounds. The original pilot has a different per-scenario confidence scope and is not pooled into this guarantee.
+\begin{table}[tb]\centering\small
+\caption{Joint validation for the main refined method and empirical baseline. Frequencies are observations; upper bounds use allocated one-sided binomial confidence.}\label{tab:validation}
+\begin{tabular}{llrrr}\toprule
+Mode&Method&Failures/draws&Frequency&Upper bound\\\midrule
+\csname @@input\endcsname tables/validation.tex 
+\bottomrule\end{tabular}
+\end{table}
+\begin{figure}[tb]\centering
+\includegraphics[width=.92\linewidth]{figures/06_validation.pdf}
+\caption{Observed joint failure frequencies and allocated upper bounds at selected scales. Observations are independent of calibration, but results across scales and methods share samples.}\label{fig:validation}
+\end{figure}
+
+\subsection{Computational and evidential limits}
+Recorded refined scenario times are $559.7822$, $570.3123$ and $2316.9441$ seconds, totaling $3447.0386$ seconds or $57.4506$ Tesla T4 minutes. Full-MLP preprocessing alone accounts for $2043.8208$ seconds. These are attributed completed-stage times, not complete elapsed pipeline times including interrupted/resumed attempts. Original marginal times exclude separately attributed training and geometry, so there is no fair measured runtime speedup or demonstrated amortization benefit. Refinement incurs substantially greater derivative preprocessing cost.
+
+Evidence is limited to one training seed, one binary dataset task, one analysis subset, a narrow smooth-model family and one main tolerance/locality setting. Dataset payloads are absent, original raw neural masks and complete interrupted timing are unavailable, and a separate refined source snapshot is missing. Existing provenance checks do not repair these omissions. Float64 geometry, intervals and probability evaluations are not rigorously rounded certificates.
+
+The supporting synthetic study supplies mechanism checks and negative examples, including lack of universal certificate or covariance dominance. Its finite-locality empirical comparisons count error only while analytical certificates also charge exterior mass. They are unequal-target comparisons and are not pooled with the neural joint-event evidence here. No new experiment, model evaluation, derivative computation or random simulation was performed for this manuscript.
