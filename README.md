@@ -18,5 +18,3 @@ Research publications
    Adaptive Selection of the Gaussian Sampling Scale for Monte Carlo Estimation of Loss-Landscape Convergence.  
    Принята к публикации в журнале Труды ИСП РАН.
 
-Presentations
-=============
